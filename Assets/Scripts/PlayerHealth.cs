@@ -9,6 +9,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] SfxPlayer sounds;
     [SerializeField] AudioClip[] hits;
     [SerializeField] AudioClip death;
+    [SerializeField] ParticleSystem hitFx;
 
     int health;
     float hurtTimer;
@@ -40,7 +41,11 @@ public class PlayerHealth : MonoBehaviour
         health = Mathf.Max(0, health - damage);
         hurtTimer = stats.invulnerability;
         RefreshHearts();
-        if (IsAlive) sounds.PlayRandom(hits, .7f);
+        if (IsAlive)
+        {
+            sounds.PlayRandom(hits, .7f);
+            if (JuiceSwitch.On) Instantiate(hitFx, transform.position, Quaternion.identity);
+        }
         else
         {
             sounds.Play(death, .65f, false);

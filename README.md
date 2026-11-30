@@ -325,6 +325,29 @@ reference this pipeline, including the mobile presets.
 the menu camera keeps post-processing off. its canvas and the gameplay HUD
 remain screen-space overlays, so the game filter does not tint the controls.
 
+## assignment 13, particles
+
+seven events use short Particle System bursts: movement dust, accepted damage,
+capture, escape, a Patroller swing, a Shooter muzzle flash and a Charger dash.
+movement uses actual distance travelled, so standing against a wall does not
+keep spawning dust. rejected damage during invulnerability emits nothing.
+
+prefabs in `Assets/Effects` use 12-24 particles per burst, lifetime below 0.5 s,
+Max Particles 50, no looping and Stop Action Destroy. colour fades to transparent
+and size shrinks to zero. they share an additive URP Particles Unlit material.
+sorting orders stay below the aim lines and warning markers; UI remains above
+world particles.
+
+capture and escape bursts use unscaled time because the result stops gameplay.
+`LevelResult` first clears existing gameplay bursts, then waits 0.35 real
+seconds before showing the result panel, giving
+the burst time to appear. this delay is the same with effects on and off.
+
+the small `effects: on/off` button calls lecture 13's `JuiceSwitch`: it controls
+particle spawning and the global post-processing Volume. switching off clears
+existing bursts, while movement, damage and audio keep working. its static value
+survives retry, so the same scene can be compared with effects off and on.
+
 ## repository
 
 [the-escapes-mobile](https://github.com/Yernur-git/the-escapes-mobile)

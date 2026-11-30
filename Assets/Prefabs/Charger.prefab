@@ -127,6 +127,7 @@ MonoBehaviour:
   sounds: {fileID: 3546857066039806888}
   windUpSound: {fileID: 8300000, guid: 4be7790f829844f4a96a053a21359a62, type: 3}
   attackSound: {fileID: 8300000, guid: e81f2adb94c5ff94ba4f04fc66d58399, type: 3}
+  attackFx: {fileID: 8090679017034323205, guid: 0667d0c14f535a1489cbd432a7c7c58f, type: 3}
 --- !u!82 &4467880106310856172
 AudioSource:
   m_ObjectHideFlags: 0

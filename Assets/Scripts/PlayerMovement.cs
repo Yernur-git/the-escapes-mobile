@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] PlayerStats stats;
     [SerializeField] SfxPlayer sounds;
     [SerializeField] AudioClip[] steps;
+    [SerializeField] ParticleSystem moveFx;
     Vector2 move;
     Rigidbody2D rb;
     Vector2 previousPosition;
@@ -32,6 +33,8 @@ public class PlayerMovement : MonoBehaviour
             if (stepDistance >= .65f)
             {
                 sounds.PlayRandom(steps, .28f);
+                if (JuiceSwitch.On)
+                    Instantiate(moveFx, transform.position + new Vector3(0f, -.25f, 0f), Quaternion.identity);
                 stepDistance = 0f;
             }
         }

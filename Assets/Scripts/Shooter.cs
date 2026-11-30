@@ -14,6 +14,7 @@ public class Shooter : MonoBehaviour
     [SerializeField] ShooterStats stats;
     [SerializeField] SfxPlayer sounds;
     [SerializeField] AudioClip windUpSound, attackSound;
+    [SerializeField] ParticleSystem attackFx;
 
     State state;
     Rigidbody2D rb;
@@ -148,6 +149,8 @@ public class Shooter : MonoBehaviour
     void Fire()
     {
         sounds.Play(attackSound, .5f);
+        if (JuiceSwitch.On)
+            Instantiate(attackFx, transform.position + (Vector3)AimDirection() * .4f, Quaternion.identity);
         EnemyBullet shot = Instantiate(bullet, rb.position, Quaternion.identity);
         Physics2D.IgnoreCollision(shot.GetComponent<Collider2D>(), GetComponent<Collider2D>());
         shot.Launch(AimDirection());

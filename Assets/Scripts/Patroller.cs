@@ -14,6 +14,7 @@ public class Patroller : MonoBehaviour
     [SerializeField] Transform visual;
     [SerializeField] SfxPlayer sounds;
     [SerializeField] AudioClip windUpSound, attackSound;
+    [SerializeField] ParticleSystem attackFx;
 
     State state;
     Rigidbody2D rb;
@@ -84,6 +85,8 @@ public class Patroller : MonoBehaviour
                     if (OnScreen())
                     {
                         sounds.Play(attackSound, .55f);
+                        if (JuiceSwitch.On)
+                            Instantiate(attackFx, transform.position + transform.right * .4f, Quaternion.identity);
                         if (DistanceToPlayer() <= stats.attackRange && ClearLine())
                             playerHealth.TakeDamage(stats.damage);
                     }

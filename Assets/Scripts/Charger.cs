@@ -14,6 +14,7 @@ public class Charger : MonoBehaviour
     [SerializeField] ChargerStats stats;
     [SerializeField] SfxPlayer sounds;
     [SerializeField] AudioClip windUpSound, attackSound;
+    [SerializeField] ParticleSystem attackFx;
 
     State state;
     Rigidbody2D rb;
@@ -164,6 +165,8 @@ public class Charger : MonoBehaviour
             dashDirection = Facing();
             travelled = 0f;
             sounds.Play(attackSound, .6f);
+            if (JuiceSwitch.On)
+                Instantiate(attackFx, transform.position, Quaternion.identity);
         }
         if (next == State.Stunned) attackTimer = stats.cooldown;
     }

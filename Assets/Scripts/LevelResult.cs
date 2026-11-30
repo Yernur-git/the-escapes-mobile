@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,7 @@ public class LevelResult : MonoBehaviour
     [SerializeField] LevelLoader loader;
     [SerializeField] SfxPlayer sounds;
     [SerializeField] AudioClip win, lose;
+    [SerializeField] ParticleSystem winFx, captureFx;
 
     public bool IsFinished { get; private set; }
 
@@ -22,7 +24,16 @@ public class LevelResult : MonoBehaviour
         if (escaped) saveManager.LevelCompleted(GameSession.levelIndex, playerHealth.CurrentHealth, loader.LevelCount);
         title.text = escaped ? "you escaped" : "caught";
         pauseButton.interactable = false;
-        panel.SetActive(true);
+        JuiceSwitch.ClearParticles();
         Time.timeScale = 0f;
+        if (JuiceSwitch.On)
+            Instantiate(escaped ? winFx : captureFx, playerHealth.transform.position, Quaternion.identity);
+        StartCoroutine(ShowResult());
+    }
+
+    IEnumerator ShowResult()
+    {
+        yield return new WaitForSecondsRealtime(.35f);
+        panel.SetActive(true);
     }
 }
