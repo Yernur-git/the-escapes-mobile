@@ -27,7 +27,7 @@ public class JuiceSwitch : MonoBehaviour
 
     public static void ClearParticles()
     {
-        foreach (var effect in FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None))
+        foreach (var effect in FindObjectsByType<ParticleSystem>())
             effect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
     }
 

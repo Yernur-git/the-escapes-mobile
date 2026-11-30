@@ -368,6 +368,19 @@ restores the clock only if that component still owns the freeze. switching
 effects off clears particles, flash and shake and cancels an active hit stop;
 it leaves an intentional pause or result frozen.
 
+## assignment 13, frame counter
+
+`FpsCounter` requests 60 fps in Awake and displays frames divided by elapsed
+unscaled time every 0.5 seconds. it uses the same calculation as lecture 13,
+with the existing Unity UI Text component used by this project's HUD.
+the label stays below the health display and does not receive raycasts.
+it keeps updating during pause, hit stop and the result screen.
+
+the counter measures the machine running the game. an Editor reading, including
+an image streamed through Unity Remote, is not a measurement of phone performance.
+30+ fps on a phone and a Profiler capture connected to that phone have not yet
+been verified.
+
 ## repository
 
 [the-escapes-mobile](https://github.com/Yernur-git/the-escapes-mobile)
