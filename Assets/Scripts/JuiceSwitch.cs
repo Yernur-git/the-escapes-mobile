@@ -7,6 +7,7 @@ public class JuiceSwitch : MonoBehaviour
     public static bool On = true;
     [SerializeField] Volume postVolume;
     [SerializeField] Text label;
+    [SerializeField] PlayerHealth player;
 
     void Start()
     {
@@ -16,7 +17,11 @@ public class JuiceSwitch : MonoBehaviour
     public void Toggle()
     {
         On = !On;
-        if (!On) ClearParticles();
+        if (!On)
+        {
+            ClearParticles();
+            player.CancelFeedback(true);
+        }
         Refresh();
     }
 

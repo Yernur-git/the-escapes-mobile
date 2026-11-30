@@ -348,6 +348,26 @@ particle spawning and the global post-processing Volume. switching off clears
 existing bursts, while movement, damage and audio keep working. its static value
 survives retry, so the same scene can be compared with effects off and on.
 
+## assignment 13, hit feedback
+
+`Assets/Effects/HitFlash.shadergraph` is a Sprite Unlit graph: Sample Texture 2D
+feeds Lerp A, white is B, and `_FlashAmount` controls T. texture alpha connects
+directly to Alpha. `HitFlash.mat` is shared by the player's sprite parts.
+`HitFlash` changes each renderer's MaterialPropertyBlock, holds white for 0.08
+game seconds and fades back over about 0.05 seconds without copying materials.
+
+an accepted nonfatal hit calls the flash, `CameraShake` and `HitStop` from
+`PlayerHealth`. the camera is a child of `Camera Rig`: `CameraFollow` moves the
+parent, while shake adds a small decaying local offset for 0.2 seconds. shake
+uses scaled time and stops moving during pause. hit stop uses
+`WaitForSecondsRealtime` to restore gameplay after 0.05 real seconds.
+
+pause, retry, menu and result cancel the active freeze before setting their own
+time scale. results also reset flash and camera offset. disabling hit stop
+restores the clock only if that component still owns the freeze. switching
+effects off clears particles, flash and shake and cancels an active hit stop;
+it leaves an intentional pause or result frozen.
+
 ## repository
 
 [the-escapes-mobile](https://github.com/Yernur-git/the-escapes-mobile)

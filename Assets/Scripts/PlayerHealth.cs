@@ -10,11 +10,14 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] AudioClip[] hits;
     [SerializeField] AudioClip death;
     [SerializeField] ParticleSystem hitFx;
+    [SerializeField] CameraShake shake;
+    [SerializeField] HitStop hitStop;
 
     int health;
     float hurtTimer;
     SpriteRenderer[] sprites;
     Color[] colors;
+    HitFlash[] flashes;
 
     public bool IsAlive => health > 0;
     public int CurrentHealth => health;
@@ -23,6 +26,7 @@ public class PlayerHealth : MonoBehaviour
     {
         health = stats.maxHealth;
         sprites = GetComponentsInChildren<SpriteRenderer>();
+        flashes = GetComponentsInChildren<HitFlash>();
         colors = new Color[sprites.Length];
         for (int i = 0; i < sprites.Length; i++) colors[i] = sprites[i].color;
         RefreshHearts();
@@ -44,13 +48,26 @@ public class PlayerHealth : MonoBehaviour
         if (IsAlive)
         {
             sounds.PlayRandom(hits, .7f);
-            if (JuiceSwitch.On) Instantiate(hitFx, transform.position, Quaternion.identity);
+            if (JuiceSwitch.On)
+            {
+                Instantiate(hitFx, transform.position, Quaternion.identity);
+                foreach (var flash in flashes) flash.Flash();
+                shake.Shake();
+                hitStop.Freeze();
+            }
         }
         else
         {
             sounds.Play(death, .65f, false);
             result.Finish(false);
         }
+    }
+
+    public void CancelFeedback(bool resume)
+    {
+        hitStop.Cancel(resume);
+        shake.ResetShake();
+        foreach (var flash in flashes) flash.ResetFlash();
     }
 
     void RefreshHearts()

@@ -24,6 +24,7 @@ public class LevelResult : MonoBehaviour
         if (escaped) saveManager.LevelCompleted(GameSession.levelIndex, playerHealth.CurrentHealth, loader.LevelCount);
         title.text = escaped ? "you escaped" : "caught";
         pauseButton.interactable = false;
+        playerHealth.CancelFeedback(false);
         JuiceSwitch.ClearParticles();
         Time.timeScale = 0f;
         if (JuiceSwitch.On)

@@ -10,7 +10,7 @@ public class CameraFollow : MonoBehaviour
     {
         target = player;
         worldSize = size;
-        view = GetComponent<Camera>();
+        view = GetComponentInChildren<Camera>();
         Follow();
     }
 
