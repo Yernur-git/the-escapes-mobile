@@ -309,6 +309,22 @@ the original filenames are relative to `C:/media/SOUND EFFECTS`.
 | `win.wav` | `Prize or Achievement/Bells 1 Upward 01.wav` | win |
 | `lose.wav` | `Prize or Achievement/Bells 1 Downward.wav` | lose |
 
+## assignment 13, rendering
+
+the project uses URP 17.6 with the 2D Renderer. sprite renderers share
+`Assets/Rendering/PrisonSprites.mat`, an unlit material that keeps the existing
+sprite colours. the aim-line material uses the same URP sprite shader.
+
+the Prison camera has post-processing enabled and uses the global Volume's
+`PrisonPost.asset` profile: Bloom intensity 0.3 and threshold 1, contrast +10,
+saturation +5, a light warm colour filter and vignette intensity 0.2.
+Bloom uses Quarter downscale with High Quality Filtering off. the pipeline
+does not request extra opaque/depth copies or MSAA. all quality presets
+reference this pipeline, including the mobile presets.
+
+the menu camera keeps post-processing off. its canvas and the gameplay HUD
+remain screen-space overlays, so the game filter does not tint the controls.
+
 ## repository
 
 [the-escapes-mobile](https://github.com/Yernur-git/the-escapes-mobile)
