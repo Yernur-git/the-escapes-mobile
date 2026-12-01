@@ -34,7 +34,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 sounds.PlayRandom(steps, .28f);
                 if (JuiceSwitch.On)
-                    Instantiate(moveFx, transform.position + new Vector3(0f, -.25f, 0f), Quaternion.identity);
+                    Instantiate(moveFx, transform.position + new Vector3(0f, -.65f, 0f), Quaternion.identity);
                 stepDistance = 0f;
             }
         }

@@ -334,7 +334,12 @@ keep spawning dust. rejected damage during invulnerability emits nothing.
 
 prefabs in `Assets/Effects` use 12-24 particles per burst, lifetime below 0.5 s,
 Max Particles 50, no looping and Stop Action Destroy. colour fades to transparent
-and size shrinks to zero. they share an additive URP Particles Unlit material.
+and size shrinks to zero. movement dust and the three attack effects use
+`ReadableParticles.mat`, an alpha-blended URP Particles Unlit material, so their
+colours remain visible on the light floor. movement and dash dust use dispersed
+grey-blue flecks. melee sparks are cool blue, while the muzzle flash is pale gold;
+both use short stretched particles. bursts last up to 0.4 seconds.
+damage, capture and escape retain the additive material.
 sorting orders stay below the aim lines and warning markers; UI remains above
 world particles.
 

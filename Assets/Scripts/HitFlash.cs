@@ -43,6 +43,7 @@ public class HitFlash : MonoBehaviour
 
     void Set(float value)
     {
+        if (sr == null || block == null) return;
         sr.GetPropertyBlock(block);
         block.SetFloat(FlashId, value);
         sr.SetPropertyBlock(block);
