@@ -11,6 +11,7 @@ public class LevelLoader : MonoBehaviour
     [SerializeField] Text objective;
     [SerializeField] CameraFollow view;
     [SerializeField] GameObject preview;
+    [SerializeField] KeyPickup keyPrefab;
 
     public int LevelCount => levels.Length;
 
@@ -30,7 +31,9 @@ public class LevelLoader : MonoBehaviour
         player.transform.position = level.playerSpawn;
         exit.transform.position = level.exitPosition;
         exit.gameObject.SetActive(level.goal == Goal.ReachExit);
-        objective.text = level.levelName + " - reach exit";
+        exit.Configure(level.levelName, objective);
+        KeyPickup key = Instantiate(keyPrefab, level.keyPosition, Quaternion.identity, transform);
+        key.Configure(exit);
         view.Configure(player.transform, level.worldSize);
         Physics2D.SyncTransforms();
 

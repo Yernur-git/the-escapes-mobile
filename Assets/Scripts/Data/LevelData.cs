@@ -20,6 +20,7 @@ public class LevelData : ScriptableObject
     public float timeLimit;
     public Goal goal;
     public Vector2 playerSpawn, exitPosition;
+    public Vector2 keyPosition;
     public Vector2[] spawnPoints;
     public GameObject layout;
     public Vector2 worldSize;

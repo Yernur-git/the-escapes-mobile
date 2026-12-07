@@ -3298,6 +3298,7 @@ MonoBehaviour:
   objective: {fileID: 1820374550}
   view: {fileID: 1021828203}
   preview: {fileID: 689018482}
+  keyPrefab: {fileID: 8088010960443902828, guid: 78c08ff52c1115f4fa7de059ac887a0f, type: 3}
 --- !u!114 &1377884209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3661,6 +3662,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrisonExit
   result: {fileID: 921152737}
+  marker: {fileID: 2127637518}
+  sign: {fileID: 1400806127}
 --- !u!61 &1400806126
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5214,16 +5217,16 @@ MonoBehaviour:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
     m_FontSize: 30
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 20
+    m_MaxSize: 30
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: reach the exit
+  m_Text: find the key, then reach the exit
 --- !u!222 &1820374551
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5872,7 +5875,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2127637516}
-  m_Text: exit
+  m_Text: 'exit: locked'
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

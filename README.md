@@ -327,8 +327,8 @@ remain screen-space overlays, so the game filter does not tint the controls.
 
 ## assignment 13, particles
 
-seven events use short Particle System bursts: movement dust, accepted damage,
-capture, escape, a Patroller swing, a Shooter muzzle flash and a Charger dash.
+eight events use short Particle System bursts: movement dust, accepted damage,
+capture, escape, key pickup, a Patroller swing, a Shooter muzzle flash and a Charger dash.
 movement uses actual distance travelled, so standing against a wall does not
 keep spawning dust. rejected damage during invulnerability emits nothing.
 
@@ -385,6 +385,21 @@ the counter measures the machine running the game. an Editor reading, including
 an image streamed through Unity Remote, is not a measurement of phone performance.
 30+ fps on a phone and a Profiler capture connected to that phone have not yet
 been verified.
+
+## keys
+
+each level now has one key. collect it before entering the exit: the HUD changes
+from `key 0/1 - find key` to `key 1/1 - reach exit`, and the red locked exit
+turns green. the key has a trigger, a pickup sound and a short gold burst.
+
+`LevelData.keyPosition` stores its position. `LevelLoader` creates `Key.prefab`
+and connects it to `PrisonExit`. `KeyPickup` accepts the living player once;
+`PrisonExit` checks the key before allowing a win. retry creates a fresh key
+and relocks the exit. keys are attempt state and are not written to the save.
+
+the first key is in the lower storage patrol, the second in the lower yard
+patrol, and the third in the lower-left charger's lane. collecting a key does
+not remove the guards: the player still needs to return to the exit.
 
 ## repository
 

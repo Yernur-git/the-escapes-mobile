@@ -17,6 +17,7 @@ MonoBehaviour:
   goal: 0
   playerSpawn: {x: -14.4, y: 7.2}
   exitPosition: {x: 14.4, y: 8.4}
+  keyPosition: {x: 15.6, y: -8.4}
   spawnPoints:
   - {x: -6, y: 9.6}
   - {x: 14.4, y: -2.4}
