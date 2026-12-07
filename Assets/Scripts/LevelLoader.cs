@@ -13,6 +13,8 @@ public class LevelLoader : MonoBehaviour
     [SerializeField] GameObject preview;
     [SerializeField] KeyPickup keyPrefab;
 
+    public Vector2 PlayerSpawn => levels[GameSession.levelIndex].playerSpawn;
+
     public int LevelCount => levels.Length;
 
     IEnumerator Start()

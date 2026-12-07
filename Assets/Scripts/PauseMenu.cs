@@ -5,6 +5,8 @@ public class PauseMenu : MonoBehaviour
 {
     public GameObject pausePanel;
     [SerializeField] HitStop hitStop;
+    [SerializeField] LevelResult result;
+    bool leaving;
 
     public void SetPaused(bool paused)
     {
@@ -21,17 +23,27 @@ public class PauseMenu : MonoBehaviour
 
     public void Restart()
     {
-        hitStop.Cancel(false);
-        Time.timeScale = 1f;
-        MusicManager.Instance.SetPaused(false);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        Leave(SceneManager.GetActiveScene().name);
     }
 
     public void ToMenu()
     {
+        Leave("MainMenu");
+    }
+
+    void Leave(string scene)
+    {
+        if (leaving) return;
+        leaving = true;
         hitStop.Cancel(false);
-        Time.timeScale = 1f;
-        MusicManager.Instance.SetPaused(false);
-        SceneManager.LoadScene("MainMenu");
+        System.Action load = () =>
+        {
+            if (this == null) return;
+            Time.timeScale = 1f;
+            MusicManager.Instance.SetPaused(false);
+            SceneManager.LoadScene(scene);
+        };
+        if (result.IsFinished && Ads.Instance != null) Ads.Instance.OnResultsClosed(load);
+        else load();
     }
 }

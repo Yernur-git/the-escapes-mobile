@@ -70,6 +70,17 @@ public class PlayerHealth : MonoBehaviour
         foreach (var flash in flashes) flash.ResetFlash();
     }
 
+    public void Revive(Vector2 position)
+    {
+        health = 1;
+        hurtTimer = Mathf.Max(2f, stats.invulnerability);
+        var body = GetComponent<Rigidbody2D>();
+        body.position = position;
+        body.linearVelocity = Vector2.zero;
+        transform.position = position;
+        RefreshHearts();
+    }
+
     void RefreshHearts()
     {
         for (int i = 0; i < hearts.Length; i++)

@@ -46,7 +46,7 @@ public class Shooter : MonoBehaviour
             },
             actionOnGet: shot => shot.gameObject.SetActive(true),
             actionOnRelease: shot => shot.gameObject.SetActive(false),
-            actionOnDestroy: shot => Destroy(shot.gameObject),
+            actionOnDestroy: shot => { if (shot != null) Destroy(shot.gameObject); },
             collectionCheck: true, defaultCapacity: 20, maxSize: 100);
         var warmup = new EnemyBullet[20];
         for (int i = 0; i < warmup.Length; i++) warmup[i] = bulletPool.Get();

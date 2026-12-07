@@ -13,6 +13,16 @@
     "com.unity.modules.ui": "1.0.0",
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.render-pipelines.universal": "17.6.0",
-    "com.unity.modules.particlesystem": "1.0.0"
-  }
+    "com.unity.modules.particlesystem": "1.0.0",
+    "com.google.ads.mobile": "11.7.0"
+  },
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "com.google"
+      ]
+    }
+  ]
 }

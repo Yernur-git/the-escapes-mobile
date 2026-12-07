@@ -8,6 +8,8 @@ public class GameTimer : MonoBehaviour
     float remaining;
     bool running;
 
+    public bool HasTime => remaining > 0f;
+
     public void Begin(float timeLimit)
     {
         remaining = timeLimit;
