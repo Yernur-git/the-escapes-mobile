@@ -190,6 +190,11 @@ public class Ads : MonoBehaviour
         RefreshBanner();
     }
 
+    void OnApplicationQuit()
+    {
+        StopRequests();
+    }
+
     void OnDestroy()
     {
         if (Instance != this) return;
