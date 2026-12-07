@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Shooter : MonoBehaviour
@@ -16,6 +17,9 @@ public class Shooter : MonoBehaviour
     [SerializeField] AudioClip windUpSound, attackSound;
     [SerializeField] ParticleSystem attackFx;
 
+    ObjectPool<EnemyBullet> bulletPool;
+    Transform bulletRoot;
+
     State state;
     Rigidbody2D rb;
     PlayerHealth playerHealth;
@@ -32,6 +36,21 @@ public class Shooter : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        bulletRoot = new GameObject("Shooter bullets").transform;
+        bulletPool = new ObjectPool<EnemyBullet>(
+            createFunc: () =>
+            {
+                EnemyBullet shot = Instantiate(bullet, bulletRoot);
+                shot.pool = bulletPool;
+                return shot;
+            },
+            actionOnGet: shot => shot.gameObject.SetActive(true),
+            actionOnRelease: shot => shot.gameObject.SetActive(false),
+            actionOnDestroy: shot => Destroy(shot.gameObject),
+            collectionCheck: true, defaultCapacity: 20, maxSize: 100);
+        var warmup = new EnemyBullet[20];
+        for (int i = 0; i < warmup.Length; i++) warmup[i] = bulletPool.Get();
+        foreach (EnemyBullet shot in warmup) bulletPool.Release(shot);
         playerHealth = player.GetComponent<PlayerHealth>();
         viewCamera = Camera.main;
         home = rb.position;
@@ -151,7 +170,8 @@ public class Shooter : MonoBehaviour
         sounds.Play(attackSound, .5f);
         if (JuiceSwitch.On)
             Instantiate(attackFx, transform.position + (Vector3)AimDirection() * .4f, Quaternion.identity);
-        EnemyBullet shot = Instantiate(bullet, rb.position, Quaternion.identity);
+        EnemyBullet shot = bulletPool.Get();
+        shot.GetComponent<Rigidbody2D>().position = rb.position;
         Physics2D.IgnoreCollision(shot.GetComponent<Collider2D>(), GetComponent<Collider2D>());
         shot.Launch(AimDirection());
     }
@@ -168,6 +188,12 @@ public class Shooter : MonoBehaviour
             DrawAim();
             sounds.Play(windUpSound, .7f, false);
         }
+    }
+
+    void OnDestroy()
+    {
+        bulletPool?.Clear();
+        if (bulletRoot != null) Destroy(bulletRoot.gameObject);
     }
 
     void LateUpdate()
