@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 public class LevelResult : MonoBehaviour
@@ -27,7 +29,7 @@ public class LevelResult : MonoBehaviour
         this.escaped = escaped;
         sounds.Play(escaped ? win : lose, .7f, false);
         if (escaped) saveManager.LevelCompleted(GameSession.levelIndex, playerHealth.CurrentHealth, loader.LevelCount);
-        title.text = escaped ? "you escaped" : "caught";
+        title.text = GameText.Get(escaped ? "result_win" : "result_lose");
         pauseButton.interactable = false;
         playerHealth.CancelFeedback(false);
         JuiceSwitch.ClearParticles();
@@ -74,5 +76,20 @@ public class LevelResult : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(.35f);
         panel.SetActive(true);
+    }
+
+    void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += LocaleChanged;
+    }
+
+    void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= LocaleChanged;
+    }
+
+    void LocaleChanged(Locale locale)
+    {
+        title.text = GameText.Get(escaped ? "result_win" : "result_lose");
     }
 }

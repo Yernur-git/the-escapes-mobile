@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.Pool;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -182,7 +184,7 @@ public class Shooter : MonoBehaviour
         timer = 0f;
         unseenTime = 0f;
         aimLine.enabled = next == State.Aim;
-        stateLabel.text = next == State.KeepDistance ? "keep distance" : next.ToString().ToLower();
+        RefreshStateLabel();
         if (next == State.Aim)
         {
             DrawAim();
@@ -199,5 +201,24 @@ public class Shooter : MonoBehaviour
     void LateUpdate()
     {
         visual.rotation = Quaternion.identity;
+    }
+    void RefreshStateLabel()
+    {
+        stateLabel.text = GameText.Get("guard_" + state.ToString().ToLowerInvariant());
+    }
+
+    void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += LocaleChanged;
+    }
+
+    void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= LocaleChanged;
+    }
+
+    void LocaleChanged(Locale locale)
+    {
+        RefreshStateLabel();
     }
 }

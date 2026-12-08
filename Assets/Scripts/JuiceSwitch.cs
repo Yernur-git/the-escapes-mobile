@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 
@@ -34,6 +36,21 @@ public class JuiceSwitch : MonoBehaviour
     void Refresh()
     {
         postVolume.enabled = On;
-        label.text = On ? "effects: on" : "effects: off";
+        label.text = GameText.Get(On ? "effects_on" : "effects_off");
+    }
+
+    void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += LocaleChanged;
+    }
+
+    void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= LocaleChanged;
+    }
+
+    void LocaleChanged(Locale locale)
+    {
+        Refresh();
     }
 }

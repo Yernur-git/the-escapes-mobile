@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -12,14 +14,27 @@ public class LevelSelect : MonoBehaviour
 
     void OnEnable()
     {
+        LocalizationSettings.SelectedLocaleChanged += RefreshLabels;
+        RefreshLabels();
+        EventSystem.current.SetSelectedGameObject(buttons[0].gameObject);
+    }
+
+    void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= RefreshLabels;
+    }
+
+    void RefreshLabels(Locale locale = null)
+    {
         for (int i = 0; i < levels.Length; i++)
         {
             bool unlocked = saveManager.Data.unlockedLevels.Contains(i + 1);
             buttons[i].interactable = unlocked;
-            buttons[i].GetComponentInChildren<Text>().text = levels[i].levelName + "\n" +
-                (unlocked ? levels[i].timeLimit + " sec" : "locked - finish level " + i);
+            buttons[i].GetComponentInChildren<Text>().text = unlocked
+                ? GameText.Get("level_open_details", GameText.Get(levels[i].nameKey), levels[i].timeLimit)
+                : GameText.Get("level_locked_details", GameText.Get(levels[i].nameKey), i);
         }
-        EventSystem.current.SetSelectedGameObject(buttons[0].gameObject);
+
     }
 
     public void PlayLevel(int index)

@@ -401,6 +401,18 @@ the first key is in the lower storage patrol, the second in the lower yard
 patrol, and the third in the lower-left charger's lane. collecting a key does
 not remove the guards: the player still needs to return to the exit.
 
+## languages
+
+settings has kazakh, russian and english buttons. the choice is saved in
+`PlayerPrefs` as `lang`; the default is kazakh.
+
+`LanguageMenu.cs` selects the locale. static labels use `LocalizeStringEvent`,
+and `GameText.cs` reads changing text from the same `UI` string tables in
+`Assets/Localization/Tables`. level names use `LevelData.nameKey`.
+
+the bundled noto sans font includes the kazakh letters. its source and license
+are in `Assets/Fonts`. addressables builds the translation tables with the player.
+
 ## repository
 
 [the-escapes-mobile](https://github.com/Yernur-git/the-escapes-mobile)

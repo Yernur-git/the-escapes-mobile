@@ -1,0 +1,328 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: 496ee31dfa0d2e14ca03c43048c0d169
+  m_Entries:
+  - m_Id: 1924841472
+    m_Key: game_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2012921856
+    m_Key: block_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116160
+    m_Key: btn_play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116161
+    m_Key: btn_quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116162
+    m_Key: btn_settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116163
+    m_Key: btn_back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116164
+    m_Key: btn_resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116165
+    m_Key: btn_restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116166
+    m_Key: btn_menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116167
+    m_Key: btn_reset_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116168
+    m_Key: btn_privacy_options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116169
+    m_Key: btn_privacy_policy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116170
+    m_Key: btn_cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116171
+    m_Key: btn_reset_confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116172
+    m_Key: lbl_music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116173
+    m_Key: lbl_sfx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116174
+    m_Key: lbl_show_states
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116175
+    m_Key: lbl_touch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116176
+    m_Key: title_levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116177
+    m_Key: hint_levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116178
+    m_Key: title_settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116179
+    m_Key: title_pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116180
+    m_Key: title_reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017116181
+    m_Key: msg_reset_stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2025504768
+    m_Key: msg_reset_error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2025504769
+    m_Key: progress_stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2025504770
+    m_Key: level_open_details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2025504771
+    m_Key: level_locked_details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2025504772
+    m_Key: level_01_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699072
+    m_Key: level_02_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699073
+    m_Key: level_03_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699074
+    m_Key: objective_locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699075
+    m_Key: objective_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699076
+    m_Key: exit_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699077
+    m_Key: exit_locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699078
+    m_Key: time_remaining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699079
+    m_Key: effects_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699080
+    m_Key: effects_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699081
+    m_Key: fps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699082
+    m_Key: result_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699083
+    m_Key: result_lose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699084
+    m_Key: btn_extra_life
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699085
+    m_Key: language_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699086
+    m_Key: lang_kk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699087
+    m_Key: lang_ru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699088
+    m_Key: lang_en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699089
+    m_Key: guard_patrol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699090
+    m_Key: guard_chase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699091
+    m_Key: guard_attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699092
+    m_Key: guard_recovery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699093
+    m_Key: guard_idle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699094
+    m_Key: guard_keepdistance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699095
+    m_Key: guard_aim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699096
+    m_Key: guard_cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699097
+    m_Key: guard_windup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699098
+    m_Key: guard_dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699099
+    m_Key: guard_stunned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699100
+    m_Key: room_service_passage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699101
+    m_Key: room_exit_post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699102
+    m_Key: room_storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699103
+    m_Key: room_infirmary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699104
+    m_Key: room_cells
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699105
+    m_Key: room_yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699106
+    m_Key: room_laundry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699107
+    m_Key: room_control
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699108
+    m_Key: room_records
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699109
+    m_Key: room_security_post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699110
+    m_Key: room_isolation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699111
+    m_Key: room_canteen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699112
+    m_Key: room_loading_yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699113
+    m_Key: room_power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699114
+    m_Key: room_guard_post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699115
+    m_Key: room_workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699116
+    m_Key: room_service_rooms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2029699117
+    m_Key: room_loading
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1752987849250045976
+  references:
+    version: 2
+    RefIds:
+    - rid: 1752987849250045976
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796672778565

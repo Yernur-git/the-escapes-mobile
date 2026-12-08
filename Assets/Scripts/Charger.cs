@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Charger : MonoBehaviour
@@ -153,7 +155,7 @@ public class Charger : MonoBehaviour
         state = next;
         timer = 0f;
         warningLane.enabled = next == State.WindUp;
-        stateLabel.text = next == State.WindUp ? "wind-up" : next.ToString().ToLower();
+        RefreshStateLabel();
         uniform.color = next == State.Stunned ? normalColor * Color.gray : normalColor;
         if (next == State.WindUp)
         {
@@ -174,5 +176,24 @@ public class Charger : MonoBehaviour
     void LateUpdate()
     {
         visual.rotation = Quaternion.identity;
+    }
+    void RefreshStateLabel()
+    {
+        stateLabel.text = GameText.Get("guard_" + state.ToString().ToLowerInvariant());
+    }
+
+    void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += LocaleChanged;
+    }
+
+    void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= LocaleChanged;
+    }
+
+    void LocaleChanged(Locale locale)
+    {
+        RefreshStateLabel();
     }
 }

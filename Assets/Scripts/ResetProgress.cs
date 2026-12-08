@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -10,12 +12,12 @@ public class ResetProgress : MonoBehaviour
     [SerializeField] Text message;
     [SerializeField] Button cancelButton;
     [SerializeField] Button resetButton;
+    bool resetFailed;
 
     public void AskReset()
     {
-        message.text = "escapes: " + saveManager.Data.successfulEscapes +
-            "\nbest hearts: " + saveManager.Data.bestHearts +
-            "\nopened levels and settings will also be reset.\nlevel 1 will stay available.";
+        resetFailed = false;
+        RefreshMessage();
         confirmPanel.SetActive(true);
         EventSystem.current.SetSelectedGameObject(cancelButton.gameObject);
     }
@@ -30,13 +32,15 @@ public class ResetProgress : MonoBehaviour
     {
         if (!SaveSystem.Delete())
         {
-            message.text = "could not reset progress. try again.";
+            resetFailed = true;
+            RefreshMessage();
             return;
         }
         PlayerPrefs.DeleteKey("guardLabels");
         PlayerPrefs.DeleteKey("touchControls");
         PlayerPrefs.DeleteKey("MusicVol");
         PlayerPrefs.DeleteKey("SFXVol");
+        PlayerPrefs.DeleteKey("lang");
         PlayerPrefs.Save();
         MusicManager.Instance.ApplySavedVolumes();
         MusicManager.Instance.SetPaused(false);
@@ -44,5 +48,25 @@ public class ResetProgress : MonoBehaviour
         GameSession.levelIndex = 0;
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    void RefreshMessage()
+    {
+        message.text = resetFailed ? GameText.Get("msg_reset_error") :
+            GameText.Get("msg_reset_stats", saveManager.Data.successfulEscapes, saveManager.Data.bestHearts);
+    }
+
+    void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += LocaleChanged;
+    }
+
+    void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= LocaleChanged;
+    }
+
+    void LocaleChanged(Locale locale)
+    {
+        if (confirmPanel.activeInHierarchy) RefreshMessage();
     }
 }

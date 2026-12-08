@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Patroller : MonoBehaviour
@@ -152,7 +154,7 @@ public class Patroller : MonoBehaviour
         timer = 0f;
         unseenTime = 0f;
         warning.enabled = next == State.Attack;
-        stateLabel.text = next.ToString().ToLower();
+        RefreshStateLabel();
         if (next == State.Attack) sounds.Play(windUpSound, .6f, false);
         if (next == State.Patrol) SelectPatrolPoint();
     }
@@ -193,5 +195,24 @@ public class Patroller : MonoBehaviour
             Quaternion.Euler(0f, 0f, -stats.fov / 2f) * transform.right * stats.viewRange);
         Gizmos.DrawRay(transform.position,
             Quaternion.Euler(0f, 0f, stats.fov / 2f) * transform.right * stats.viewRange);
+    }
+    void RefreshStateLabel()
+    {
+        stateLabel.text = GameText.Get("guard_" + state.ToString().ToLowerInvariant());
+    }
+
+    void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += LocaleChanged;
+    }
+
+    void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= LocaleChanged;
+    }
+
+    void LocaleChanged(Locale locale)
+    {
+        RefreshStateLabel();
     }
 }

@@ -1,0 +1,4 @@
+Noto Sans Regular
+source: https://github.com/notofonts/noto-fonts/blob/main/hinted/ttf/NotoSans/NotoSans-Regular.ttf
+license: SIL Open Font License 1.1; full text in LICENSE.txt
+original, unmodified font file

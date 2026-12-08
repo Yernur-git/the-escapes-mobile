@@ -33,7 +33,7 @@ public class LevelLoader : MonoBehaviour
         player.transform.position = level.playerSpawn;
         exit.transform.position = level.exitPosition;
         exit.gameObject.SetActive(level.goal == Goal.ReachExit);
-        exit.Configure(level.levelName, objective);
+        exit.Configure(level.nameKey, objective);
         KeyPickup key = Instantiate(keyPrefab, level.keyPosition, Quaternion.identity, transform);
         key.Configure(exit);
         view.Configure(player.transform, level.worldSize);

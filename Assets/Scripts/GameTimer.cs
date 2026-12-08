@@ -7,6 +7,7 @@ public class GameTimer : MonoBehaviour
     [SerializeField] LevelResult result;
     float remaining;
     bool running;
+    int shownSeconds = -1;
 
     public bool HasTime => remaining > 0f;
 
@@ -31,6 +32,25 @@ public class GameTimer : MonoBehaviour
 
     void RefreshLabel()
     {
-        label.text = "time: " + Mathf.CeilToInt(remaining);
+        int seconds = Mathf.CeilToInt(remaining);
+        if (seconds == shownSeconds) return;
+        shownSeconds = seconds;
+        label.text = GameText.Get("time_remaining", seconds);
+    }
+
+    void OnEnable()
+    {
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += LocaleChanged;
+    }
+
+    void OnDisable()
+    {
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged -= LocaleChanged;
+    }
+
+    void LocaleChanged(UnityEngine.Localization.Locale locale)
+    {
+        shownSeconds = -1;
+        RefreshLabel();
     }
 }

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level_03
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelName: 'level 3: high security'
+  nameKey: level_03_name
   timeLimit: 150
   goal: 0
   playerSpawn: {x: -19.2, y: 12}

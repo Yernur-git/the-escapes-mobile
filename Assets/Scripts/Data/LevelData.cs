@@ -17,6 +17,7 @@ public class Wave
 public class LevelData : ScriptableObject
 {
     public string levelName;
+    public string nameKey;
     public float timeLimit;
     public Goal goal;
     public Vector2 playerSpawn, exitPosition;
