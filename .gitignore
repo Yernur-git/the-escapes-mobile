@@ -81,6 +81,18 @@ tmpinst-dir.stamp
 *.unitypackage.meta
 *.app
 
+# Android signing
+*.keystore
+*.jks
+*.keystore.meta
+*.jks.meta
+key.properties
+store-password.txt
+key-password.txt
+signing.json
+/signing/
+/private/
+
 # Crashlytics generated file
 crashlytics-build.properties
 

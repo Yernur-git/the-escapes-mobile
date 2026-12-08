@@ -413,6 +413,14 @@ and `GameText.cs` reads changing text from the same `UI` string tables in
 the bundled noto sans font includes the kazakh letters. its source and license
 are in `Assets/Fonts`. addressables builds the translation tables with the player.
 
+## android
+
+package name: `com.yernur.theescapes`. version: `1.0.0`, version code: `1`.
+android player settings use il2cpp, arm64, minimum api 26 and target api 36.
+unity 6.6 requires api 26 even though the lecture example uses api 24.
+signing keys and passwords are kept outside the repository; apk and aab files
+are ignored by git.
+
 ## repository
 
 [the-escapes-mobile](https://github.com/Yernur-git/the-escapes-mobile)
